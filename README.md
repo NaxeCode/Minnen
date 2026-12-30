@@ -68,6 +68,10 @@ The native build requires shader support. Builds go to `export/`.
 | Backspace | Back to the title screen |
 | F / A / Esc | Fullscreen / antialiasing / quit (debug builds, desktop) |
 
+## Check ground alignment
+
+Run `python3 tools/parallax-check/check.py` to compare 24 sprite projections with pixels from `LogGroundShader`. The check fails if an anchor is missing or more than 0.5 px away. Headless Chrome renders WebGL in software with SwiftShader, so this check does not test hardware GPU drivers.
+
 ## Status
 
 Work in progress. The log world uses placeholder art generated in code; the 0.1.0 milestone in `Todo.txt` (architecture, hub, level structure) is still open. History goes back to 2017 (see `Minnen_Changelog.txt`); this repo starts in 2018, moved to LDtk in 2021, and updated to HaxeFlixel 6.2 in September 2026.
