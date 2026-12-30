@@ -1,0 +1,11 @@
+<project>
+	<app main="ParallaxCheck" file="ParallaxCheck" path="export" />
+	<window width="1920" height="1080" hardware="true" resizable="false" />
+	<classpath name="." />
+	<classpath name="../../source" />
+	<haxelib name="flixel" />
+	<haxelib name="flixel-addons" />
+	<haxedef name="FLX_NO_DEBUG" />
+	<haxedef name="FLX_NO_SOUND_SYSTEM" />
+	<haxedef name="FLX_NO_FOCUS_LOST_SCREEN" />
+</project>
