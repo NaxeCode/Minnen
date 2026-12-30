@@ -1,5 +1,7 @@
 """Run Minnen's ground shader in headless Chrome. Requires Lime, Flixel and
 flixel-addons. Set CHROME to override the macOS Chrome executable.
+Chrome uses SwiftShader for software WebGL rendering on the CPU.
+This check does not exercise hardware GPU drivers.
 Deltas are WebGL minus sprite in pixels. Exit 0: aligned, 1: drift, 2: invalid run.
 """
 
@@ -73,7 +75,7 @@ def report(rows):
         error = math.hypot(u - x, v - y)
         drift = error > LIMIT
         failures += drift
-        print(f"{label} CPU=({x:.4f},{y:.4f}) GPU=({u:.4f},{v:.4f}) "
+        print(f"{label} CPU=({x:.4f},{y:.4f}) WebGL=({u:.4f},{v:.4f}) "
               f"delta=({u-x:+.4f},{v-y:+.4f}) error={error:.6f}px{' DRIFT' if drift else ''}")
     print(f"{failures}/{len(rows)} over {LIMIT} px or missing")
     return int(failures > 0)
